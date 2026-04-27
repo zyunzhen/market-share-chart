@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>各公司市占率</title>
+    <!-- 載入 Google Charts 程式庫 -->
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+    <script type="text/javascript">
+        // 載入圓餅圖套件
+        google.charts.load('current', {'packages':['corechart']});
+        
+        // 圖表繪製函數
+        google.charts.setOnLoadCallback(drawChart);
+
+        function drawChart() {
+            // 建立數據表格
+            var data = google.visualization.arrayToDataTable([
+                ['公司', '市占率'],
+                ['BI公司', 19.6],
+                ['對手A', 16.8],
+                ['對手B', 14.8],
+                ['對手C', 21.2],
+                ['對手D', 15.2],
+                ['對手E', 12.4]
+            ]);
+
+            // 設定圖表選項（標題、顏色、提示文字等）
+            var options = {
+                title: '各公司市占率',
+                pieHole: 0, // 設成 0 就是傳統圓餅圖，設成 0.4 就是甜甜圈圖
+                colors: ['#1f77b4', '#ff7f0e', '#2ca02c', '#d62728', '#9467bd', '#8c564b'],
+                legend: { position: 'right' }, // 圖例放右邊
+                tooltip: { trigger: 'both' }, // 滑鼠移上去顯示數值
+                titleTextStyle: {
+                    fontSize: 18,
+                    bold: true
+                }
+            };
+
+            // 建立圖表實例並繪製
+            var chart = new google.visualization.PieChart(document.getElementById('piechart'));
+            chart.draw(data, options);
+        }
+    </script>
+</head>
+<body>
+    <!-- 圖表顯示區域 -->
+    <div id="piechart" style="width: 900px; height: 500px;"></div>
+</body>
+</html>
